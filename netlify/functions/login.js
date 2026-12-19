@@ -36,8 +36,11 @@ export const handler = async (event) => {
       return { statusCode: 302, headers: { Location: loc } };
     }
   } catch (e) {
-    // si el servidor real no responde, igualmente lo mandamos al original
+    // sin respuesta del servidor real: caemos al error
   }
 
-  return { statusCode: 302, headers: { Location: 'https://www.worldracinghub.com/' } };
+  return {
+    statusCode: 302,
+    headers: { Location: 'https://www.worldracinghub.com/?msg=INVALID_LOGON' },
+  };
 };
